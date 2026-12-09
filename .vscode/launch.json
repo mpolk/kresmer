@@ -52,15 +52,14 @@
       "type": "node",
       "request": "launch",
       "name": "Electron: Main",
-      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron",
+      "runtimeExecutable": "${workspaceFolder}/packages/electron-app/node_modules/.bin/electron",
       // Укажите путь к скомпилированному main.js или точку входа, если используете ts-node/vite-electron-plugin
       "args": [
-        // "${workspaceFolder}/dist/main/main.js", 
-        "${workspaceFolder}",
+        "${workspaceFolder}/packages/electron-app/dist/main/main.js", 
         "--remote-debugging-port=9223"
       ],
       "windows": {
-        "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron.cmd"
+        "runtimeExecutable": "${workspaceFolder}/packages/electron-app/node_modules/.bin/electron.cmd"
       },
       "protocol": "inspector",
       "sourceMaps": true,
