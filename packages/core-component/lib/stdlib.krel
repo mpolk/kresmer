@@ -11,9 +11,6 @@
  * vendor-specific equipment etc.) are included in other libraries.
 <*************************************************************************** -->
 
-<!-- Define some little things to make the life less hard -->
-<!DOCTYPE inline_dtd[<!ENTITY nbsp "&#160;">]>
-
 <kresmer-library name="stdlib" xmlns="kresmer-library" xmlns:Kre="kresmer-user-defined-elements" xmlns:kre="kresmer-builtin-elements" xmlns:v-bind="v-bind" xmlns:v-on="v-on" xmlns:v-slot="v-slot">
     <import library="std-graphics" />
     <import library="std-ports" />
@@ -138,7 +135,7 @@
                     v-bind:target="managementRefTarget" class="no-persp">
                     <text v-bind:x="nameX" v-bind:y="nameY" text-anchor="middle">
                         <tspan v-bind:font-size="unitHeight*0.4" class="device-name no-persp">{{name}}</tspan>
-                        <tspan v-bind:font-size="unitHeight*0.25" class="ip-address no-persp" dx="0.5rem">&nbsp;{{ipAddress}}</tspan>
+                        <tspan v-bind:font-size="unitHeight*0.25" class="ip-address no-persp" dx="0.5rem">&#160;{{ipAddress}}</tspan>
                     </text>
                 </a>
                 <text v-else="" v-bind:x="nameX" v-bind:y="nameY" v-bind:font-size="unitHeight*0.4"

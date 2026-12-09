@@ -9,8 +9,6 @@
  *         This library contains graphics for various fiber optics closures.
 <*************************************************************************** -->
 
-<!DOCTYPE inline_dtd[<!ENTITY nbsp "&#160;">]>
-
 <kresmer-library name="fiber-optics-closures" xmlns="kresmer-library" xmlns:kre="kresmer-builtin-elements" xmlns:Kre="kresmer-user-defined-elements" xmlns:v-bind="v-bind" xmlns:v-on="v-on" xmlns:v-slot="v-slot">
     <import library="stdlib" />
 
@@ -38,7 +36,7 @@
                 <text v-if="labels &amp;&amp; labels[i]"
                       v-bind="cellLabelPos(i)" v-bind:font-size="fiberFontSize"
                       v-bind:transform="labelTransform" v-bind:transform-origin="`${cellLabelPos(i).x} ${cellLabelPos(i).y}`"
-                      class="fiber-label">&nbsp;{{i}}: <tspan class="description">{{labels[i]}}</tspan></text>
+                      class="fiber-label">&#160;{{i}}: <tspan class="description">{{labels[i]}}</tspan></text>
                 <text v-else=""
                       v-bind="cellCenter(i)" v-bind:font-size="fiberFontSize"
                       v-bind:transform="labelTransform" v-bind:transform-origin="`${cellCenter(i).x} ${cellCenter(i).y}`"
