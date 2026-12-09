@@ -45,22 +45,22 @@
     ]
   },
   "dependencies": {
-    "postcss": "^8.5.32",
+    "postcss": "^8.5.33",
     "uuid": "^14.0.3",
-    "vue": "^3.5.45"
+    "vue": "^3.5.46"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@rushstack/eslint-patch": "^1.16.1",
     "@types/node": "^26.6.6",
-    "@typescript-eslint/eslint-plugin": "^8.72.2",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
     "@vitejs/plugin-vue": "^6.0.11",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
     "chai-colors": "^1.0.1",
     "cypress": "^16.3.0",
     "diff-js-xml": "^1.0.8",
-    "eslint": "^10.14.0",
+    "eslint": "^10.15.0",
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.14.0",
     "sass": "^1.108.2",
