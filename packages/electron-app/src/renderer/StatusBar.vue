@@ -113,7 +113,7 @@
             <div class="pane" :title="snappingToGridTitle" style="cursor: pointer; overflow: visible;" 
                  @click="onGridControlClick($event)">
                 <span class="material-symbols-outlined align-bottom" :class="{disabled: !displayData.snapToGrid}" 
-                    >grid_4x4</span>
+                    >grid_on</span>
                 <div v-show="displayData.snappingSliderVisible"
                     style="position: absolute; top: -10.5rem; left: 0.3rem; height: 10rem; width: 2rem"
                     >
