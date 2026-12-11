@@ -38,6 +38,7 @@ import { URLType } from './URLType';
 import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';
 import BorderClassSelectionDialog from './BorderClassSelectionDialog.vue';
+import '../scss/styles.scss';
 
 i18next.init({
     resources: locales, 
