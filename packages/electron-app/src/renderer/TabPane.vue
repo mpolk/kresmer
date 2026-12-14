@@ -32,9 +32,26 @@
 </script>
 
 <template>
-    <ul ref="divTabPane" class="nav nav-tabs">
+    <ol ref="divTabPane" class="nav nav-tabs">
         <li v-for="page in pages" :key="page.tabLabel" class="nav-item">
             <a class="nav-link" href="#">{{ page.tabLabel }}</a>
         </li>
-    </ul>
+    </ol>
 </template>
+
+<style scoped>
+    .nav-tabs {
+        background-color: rgb(240, 240, 240);
+        border: 0;
+    }
+    .nav-item {
+        background-color: white;
+        border: 0;
+        &:hover {
+            border: 0; outline: 0;
+        }
+    }
+    .nav-link {
+        color: rgb(120, 120, 120);
+    }
+</style>
