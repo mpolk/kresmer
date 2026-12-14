@@ -10,6 +10,7 @@ import { IpcRendererEvent } from 'electron';
 import { createApp, reactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
 import locales from 'virtual:i18next-loader';
+import TabPane from './TabPane.vue';
 import Hints from './Hints';
 import StatusBar from './StatusBar.vue';
 import ToastPane from './ToastPane.vue';
@@ -48,6 +49,10 @@ i18next.init({
     defaultNS: "renderer",
 });
 
+export const vueTabPane = createApp(TabPane, {
+    pages: [{tabLabel: `${i18next.t("untitled", "Untitled")}-1`}],
+}).mount("#tabPane") as InstanceType<typeof TabPane>;
+
 export const hints = new Hints;
 
 export type StatusBarDisplayData = {
@@ -81,7 +86,7 @@ export const vueStatusBar = createApp(StatusBar, {
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
 
 const appInitData = window.electronAPI.initialAppSettings;
-export const kresmer = new Kresmer("#kresmer", {
+export const kresmer = new Kresmer("#page0", {
     ...appInitData, 
     ...calcKresmerSize(),
     isEditable: true,
@@ -104,7 +109,7 @@ statusBarData.snappingGranularity = kresmer.snappingGranularity;
 function calcKresmerSize()
 {
     const mountingBox = document.body.getBoundingClientRect();
-    mountingBox.height -= vueStatusBar.getHeight();
+    mountingBox.height -= vueStatusBar.getHeight() + vueTabPane.getHeight();
     return {
         mountingWidth: mountingBox.width,
         mountingHeight: mountingBox.height,

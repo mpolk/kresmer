@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
   <body style="width: 100%; height: 100%; margin: 0; overflow: scroll;">
+    <div id="tabPane" style="width: 100%; position: fixed; top: 0;"></div>
 
-    <div id="kresmer"></div>
-    <script type="module" src="/src/renderer/renderer-main.ts"></script>
+    <div id="page0"></div>
 
     <div id="statusBar"></div>
     <div id="drawingPropsSidebar"></div>
@@ -25,5 +25,7 @@
       <div id="divToastPane"></div>
     </div>
     <div id="dlgAbout"></div>
+
+    <script type="module" src="/src/renderer/renderer-main.ts"></script>
   </body>
 </html>
