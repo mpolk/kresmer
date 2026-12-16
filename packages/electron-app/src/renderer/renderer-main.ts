@@ -10,14 +10,14 @@ import { IpcRendererEvent } from 'electron';
 import { createApp, reactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
 import locales from 'virtual:i18next-loader';
-import TabPane from './TabPane.vue';
+import TabPane, { ITabData } from './TabPane.vue';
 import Hints from './Hints';
 import StatusBar from './StatusBar.vue';
 import ToastPane from './ToastPane.vue';
 import AppSettingsSidebar from './AppSettingsSidebar.vue';
 import DrawingPropsSidebar from './DrawingPropsSidebar.vue';
 import ComponentPropsSidebar from './ElementPropsSidebar.vue';
-import { 
+import Kresmer, { 
     Position, KresmerException, KresmerParsingException,
     NetworkComponentController, NetworkComponent,
     NetworkLink, DrawingElement, Vertex,
@@ -52,13 +52,15 @@ i18next.init({
 
 const pageRenderers = new Array<DrawingRenderer>();
 let activePageIndex = 0;
+const pages = reactive(new Array<ITabData>());
+pages.push(
+    {label: `${i18next.t("untitled", "Untitled")}-1`, icon: "design_services"},
+    {label: `${i18next.t("untitled", "Untitled")}-2`, icon: "library_books"},
+    {label: `${i18next.t("untitled", "Untitled")}-3`, icon: "design_services"}
+);
 
 export const vueTabPane = createApp(TabPane, {
-    pages: [
-        {tabLabel: `${i18next.t("untitled", "Untitled")}-1`, icon: "design_services"},
-        {tabLabel: `${i18next.t("untitled", "Untitled")}-2`, icon: "library_books"},
-        {tabLabel: `${i18next.t("untitled", "Untitled")}-3`, icon: "design_services"}
-    ],
+    pages,
     activePage: 0,
 }).mount("#tabPane") as InstanceType<typeof TabPane>;
 
@@ -95,7 +97,7 @@ export const vueStatusBar = createApp(StatusBar, {
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
 
 const appInitData = window.electronAPI.initialAppSettings;
-pageRenderers.push(new DrawingRenderer("#page0", {
+pageRenderers.push(new DrawingRenderer(document.getElementById("page0")!, {
     ...appInitData,
     ...calcPageRendererSize(),
     isEditable: true,
@@ -104,13 +106,19 @@ pageRenderers.push(new DrawingRenderer("#page0", {
 }));
 
 const kresmer = pageRenderers[0].kresmer;
-statusBarData.serverURL = kresmer.backendConnection?.serverURL || "";
-statusBarData.drawingScale = kresmer.drawingScale || 1;
-window.electronAPI.rulersShownOrHidden(kresmer.showRulers);
-window.electronAPI.gridShownOrHidden(kresmer.showGrid);
-statusBarData.autoAlignVertices = kresmer.autoAlignVertices;
-statusBarData.snapToGrid = kresmer.snapToGrid;
-statusBarData.snappingGranularity = kresmer.snappingGranularity;
+
+function updateUIStatus(kresmer: Kresmer)
+{
+    statusBarData.serverURL = kresmer.backendConnection?.serverURL || "";
+    statusBarData.drawingScale = kresmer.drawingScale || 1;
+    window.electronAPI.rulersShownOrHidden(kresmer.showRulers);
+    window.electronAPI.gridShownOrHidden(kresmer.showGrid);
+    statusBarData.autoAlignVertices = kresmer.autoAlignVertices;
+    statusBarData.snapToGrid = kresmer.snapToGrid;
+    statusBarData.snappingGranularity = kresmer.snappingGranularity;
+}//updateUIStatus
+
+updateUIStatus(pageRenderers[0].kresmer);
 
 function calcPageRendererSize()
 {

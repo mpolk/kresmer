@@ -6,18 +6,10 @@
  *                           Drawing Renderer
  ***************************************************************************/
 
-import Kresmer, { 
-    Position, KresmerException, KresmerParsingException,
-    NetworkComponentController, NetworkComponent,
-    NetworkLink, DrawingElement, Vertex,
-    TransformMode, ConnectionPointProxy,
-    kresmerPlugin,
-    DrawingArea, AreaVertex,
-    KresmerInitOptions,
-} from 'kresmer';
+import Kresmer, { KresmerInitOptions } from 'kresmer';
 
 export default class DrawingRenderer {
-    constructor(mountPoint: string, options: KresmerInitOptions) {
+    constructor(public readonly mountPoint: HTMLElement, options: KresmerInitOptions) {
         this.kresmer = new Kresmer(mountPoint, options);
 
         if (this.kresmer.backendConnection) {

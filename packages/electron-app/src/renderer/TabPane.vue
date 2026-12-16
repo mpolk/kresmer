@@ -12,17 +12,18 @@
     export default {
         name: "TabPane",
     }
+
+    export interface ITabData {
+        label: string;
+        icon: string;
+    }
 </script>
 
 <script setup lang="ts">
-    type Page = {
-        tabLabel: string;
-        icon: string;
-    }
 
     /* const props =  */ defineProps<{
-        pages: Page[];
-        activePage?: Page | number;
+        pages: ITabData[];
+        activePage?: number;
     }>();
 
     const divTabPane = ref<HTMLDivElement>()!;
@@ -44,13 +45,13 @@
 
 <template>
     <ol ref="divTabPane" class="nav nav-tabs">
-        <li v-for="(page, index) in pages" :key="page.tabLabel" class="nav-item">
-            <span class="nav-link" :class="{active: activePage === page || activePage === index}" 
+        <li v-for="(page, index) in pages" :key="page.label" class="nav-item">
+            <span class="nav-link" :class="{active: activePage === index}" 
                   style="user-select: none;"
                   @click.left="$emit('select', index)">
                 <span class="material-symbols-outlined">{{ page.icon }}</span>
                 <span style="display: inline-block;">
-                    {{ page.tabLabel }}
+                    {{ page.label }}
                 </span>
                 <button type="button" class="btn-close ms-1" @click.stop="$emit('close', index)"></button>
             </span>
@@ -65,7 +66,7 @@
         --bs-nav-tabs-link-active-color: rgb(120, 120, 120);
         --bs-nav-tabs-link-active-bg: white;
         --bs-nav-link-padding-x: 0.5rem;
-        --bs-nav-link-padding-y: 0.1rem;
+        --bs-nav-link-padding-y: 0rem;
         --bs-nav-link-font-size: 0.8rem;
 
         .nav-item {
