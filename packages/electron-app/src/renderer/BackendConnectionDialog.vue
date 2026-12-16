@@ -9,8 +9,9 @@
 <script lang="ts">
     import { onMounted, ref, reactive } from 'vue';
     import {Modal} from 'bootstrap';
-    import {kresmer, BackendConnectionParams} from "./renderer-main";
+    import {BackendConnectionParams} from "./renderer-main";
     import i18next from 'i18next';
+    import Kresmer from 'kresmer';
 
     export default {
         name: "BackendConnectionDialog",
@@ -18,7 +19,7 @@
 </script>
 
 <script setup lang="ts">
-
+    let kresmer: Kresmer;
     let modal!: Modal;
     const diagMessage = ref("");
     const rootDiv = ref<HTMLDivElement>();
@@ -39,8 +40,9 @@
         rootDiv.value!.addEventListener('hidden.bs.modal', () => {resolvePromise!(null)});
     })//mounted
 
-    async function show(args: BackendConnectionParams, message: string|undefined)
+    async function show(kresmerToConnect: Kresmer,args: BackendConnectionParams, message: string|undefined)
     {
+        kresmer = kresmerToConnect;
         data.serverURL = args.serverURL;
         data.password = args.password;
         data.autoConnect = args.autoConnect;

@@ -9,9 +9,9 @@
 <script lang="ts">
     import { ref, reactive, computed } from 'vue';
     import { Offcanvas } from 'bootstrap';
-    import { kresmer, selectOrLoadGraphicsFile, updateWindowTitle } from './renderer-main';
+    import { selectOrLoadGraphicsFile, updateWindowTitle } from './renderer-main';
     import { URLType, getURLType, urlTypeDescription } from './URLType';
-    import { BackgroundImageData, BackgroundImageAlignment } from 'kresmer';
+    import Kresmer, { BackgroundImageData, BackgroundImageAlignment } from 'kresmer';
     import i18next from 'i18next';
 
     export default {
@@ -20,6 +20,7 @@
 </script>
 
 <script setup lang="ts">
+    let kresmer: Kresmer;
     let offCanvas: Offcanvas | undefined;
     const rootDiv = ref<HTMLDivElement>()!;
     const form = ref<HTMLFormElement>()!;
@@ -34,8 +35,9 @@
 
     const backgroundImageUrlType = ref(getURLType(backgroundImage.url));
 
-    function show()
+    function show(kresmerToEdit: Kresmer)
     {
+        kresmer = kresmerToEdit;
         drawingName.value = kresmer.drawingName;
         hrefBase.value = kresmer.hrefBase.value;
         drawingBox.width = kresmer.logicalWidth; drawingBox.height = kresmer.logicalHeight;

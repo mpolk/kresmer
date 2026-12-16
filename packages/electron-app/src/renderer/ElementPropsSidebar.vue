@@ -9,11 +9,11 @@
 <script lang="ts">
     import { InjectionKey, Ref, nextTick, provide, ref, watch, onMounted } from 'vue';
     import { Modal, Offcanvas } from 'bootstrap';
-    import { DrawingElement, DrawingElementClass, DrawingElementPropCategory,
+    import Kresmer, { DrawingElement, DrawingElementClass, DrawingElementPropCategory,
              NetworkComponent, NetworkComponentClass, 
              NetworkLink, NetworkLinkClass, LinkBundle, LinkBundleClass, KresmerException, 
              DrawingArea} from 'kresmer';
-    import { kresmer, updateWindowTitle, vueMessageBox } from './renderer-main';
+    import { updateWindowTitle, vueMessageBox } from './renderer-main';
     import ElementPropEditor, {subpropInputID} from './ElementPropEditor.vue';
     import { DrawingElementClassProp, PropTypeDescriptor } from 'kresmer';
     import i18next from 'i18next';
@@ -36,6 +36,7 @@
 </script>
 
 <script setup lang="ts">
+    let kresmer: Kresmer;
     let offCanvas: Offcanvas | undefined;
     const rootDiv = ref<HTMLDivElement>();
     const propInputs = ref<HTMLInputElement[]>();
@@ -82,6 +83,7 @@
      
     function show(element: DrawingElement)
     {
+        kresmer = element.kresmer;
         if (!offCanvas) {
             offCanvas = new Offcanvas(rootDiv.value!, {backdrop: "static", scroll: true});
             rootDiv.value!.addEventListener("hidden.bs.offcanvas", (event) => {
@@ -97,7 +99,7 @@
 
         const classes = 
             element instanceof LinkBundle ? 
-                [...kresmer.getRegisteredLinkClasses()].filter(([, _class]) => !_class.isAbstract && _class instanceof LinkBundleClass) : 
+                [...element.kresmer.getRegisteredLinkClasses()].filter(([, _class]) => !_class.isAbstract && _class instanceof LinkBundleClass) : 
             element instanceof NetworkLink ? 
                 [...kresmer.getRegisteredLinkClasses()].filter(([, _class]) => !_class.isAbstract && !(_class instanceof LinkBundleClass)) : 
             element instanceof DrawingArea ? 

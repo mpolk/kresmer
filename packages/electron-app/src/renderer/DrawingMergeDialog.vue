@@ -9,8 +9,7 @@
 <script lang="ts">
     import { onMounted, reactive, ref } from 'vue';
     import {Modal} from 'bootstrap';
-    import { type DrawingMergeOptions } from 'kresmer';
-    import { kresmer } from '../renderer/renderer-main';
+    import Kresmer, { type DrawingMergeOptions } from 'kresmer';
     import {DrawingMergeDialogResult} from './DrawingMergeDialog';
     import i18next from 'i18next';
 
@@ -46,7 +45,7 @@
     }//shown
 
 
-    async function show()
+    async function show(kresmer: Kresmer): Promise<DrawingMergeDialogResult|null>
     {
         haveUnsavedChanges.value = kresmer.isDirty;
         if (!modal)

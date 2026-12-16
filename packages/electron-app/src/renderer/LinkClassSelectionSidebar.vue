@@ -10,7 +10,6 @@
     import { onMounted, ref } from 'vue';
     import Kresmer, { NetworkLink, NetworkLinkClass, LinkBundleClass } from 'kresmer';
     import DrawingElementClassSelectionSidebar from './DrawingElementClassSelectionSidebar.vue';
-    import { kresmer } from './renderer-main';
 
     export default {
         name: "LinkClassSelectionSidebar",
@@ -62,7 +61,7 @@
     }//showPreview
 
 
-    async function show(forBundle: boolean)
+    async function show(kresmer: Kresmer, forBundle: boolean)
     {
         krePreview = base.init();
         const classes = Array.from([...kresmer.getRegisteredLinkClasses()]

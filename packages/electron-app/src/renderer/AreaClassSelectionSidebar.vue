@@ -10,7 +10,6 @@
     import { onMounted, ref } from 'vue';
     import Kresmer, { DrawingArea, DrawingAreaClass } from 'kresmer';
     import DrawingElementClassSelectionSidebar from './DrawingElementClassSelectionSidebar.vue';
-    import { kresmer } from './renderer-main';
 
     export default {
         name: "AreaClassSelectionSidebar",
@@ -52,7 +51,7 @@
     }//showPreview
 
 
-    async function show(forBundle: boolean)
+    async function show(kresmer: Kresmer, forBundle: boolean)
     {
         krePreview = base.init();
         const classes = Array.from([...kresmer.getRegisteredAreaClasses()]);

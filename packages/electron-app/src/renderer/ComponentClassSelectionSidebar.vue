@@ -10,7 +10,6 @@
     import { onMounted, ref, nextTick } from 'vue';
     import Kresmer, { NetworkComponent, NetworkComponentClass, NetworkComponentController } from 'kresmer';
     import DrawingElementClassSelectionSidebar from './DrawingElementClassSelectionSidebar.vue';
-    import { kresmer } from './renderer-main';
 
     export default {
         name: "ComponentClassSelectionSidebar",
@@ -60,7 +59,7 @@
         }//if
     }//showPreview
 
-    async function show()
+    async function show(kresmer: Kresmer): Promise<NetworkComponentClass>
     {
         krePreview = base.init();
         return base.show(Array.from(kresmer.getRegisteredComponentClasses())) as Promise<NetworkComponentClass>;

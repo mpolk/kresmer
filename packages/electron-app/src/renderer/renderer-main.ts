@@ -17,7 +17,7 @@ import ToastPane from './ToastPane.vue';
 import AppSettingsSidebar from './AppSettingsSidebar.vue';
 import DrawingPropsSidebar from './DrawingPropsSidebar.vue';
 import ComponentPropsSidebar from './ElementPropsSidebar.vue';
-import Kresmer, { 
+import { 
     Position, KresmerException, KresmerParsingException,
     NetworkComponentController, NetworkComponent,
     NetworkLink, DrawingElement, Vertex,
@@ -40,6 +40,7 @@ import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';
 import BorderClassSelectionDialog from './BorderClassSelectionDialog.vue';
 import '../scss/styles.scss';
+import DrawingRenderer from './DrawingRenderer.js';
 
 i18next.init({
     resources: locales, 
@@ -48,6 +49,9 @@ i18next.init({
     ns: "renderer",
     defaultNS: "renderer",
 });
+
+const pageRenderers = new Array<DrawingRenderer>();
+let activePageIndex = 0;
 
 export const vueTabPane = createApp(TabPane, {
     pages: [
@@ -91,18 +95,15 @@ export const vueStatusBar = createApp(StatusBar, {
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
 
 const appInitData = window.electronAPI.initialAppSettings;
-export const kresmer = new Kresmer("#page0", {
-    ...appInitData, 
-    ...calcKresmerSize(),
+pageRenderers.push(new DrawingRenderer("#page0", {
+    ...appInitData,
+    ...calcPageRendererSize(),
     isEditable: true,
     backendServerURL: appInitData.server.autoConnect && appInitData.server.url || undefined,
     backendConnectionPassword: appInitData.server.password,
-});
+}));
 
-if (kresmer.backendConnection) {
-    window.electronAPI.backendServerConnected();
-}//if
-
+const kresmer = pageRenderers[0].kresmer;
 statusBarData.serverURL = kresmer.backendConnection?.serverURL || "";
 statusBarData.drawingScale = kresmer.drawingScale || 1;
 window.electronAPI.rulersShownOrHidden(kresmer.showRulers);
@@ -111,7 +112,7 @@ statusBarData.autoAlignVertices = kresmer.autoAlignVertices;
 statusBarData.snapToGrid = kresmer.snapToGrid;
 statusBarData.snappingGranularity = kresmer.snappingGranularity;
 
-function calcKresmerSize()
+function calcPageRendererSize()
 {
     const mountingBox = document.body.getBoundingClientRect();
     mountingBox.height -= vueStatusBar.getHeight() + vueTabPane.getHeight();
@@ -119,12 +120,12 @@ function calcKresmerSize()
         mountingWidth: mountingBox.width,
         mountingHeight: mountingBox.height,
     }
-}//calcKresmerSize
+}//calcPageRendererSize
 
 window.addEventListener("resize", () => {
-    const {mountingWidth, mountingHeight} = calcKresmerSize();
-    kresmer.mountingWidth = mountingWidth;
-    kresmer.mountingHeight = mountingHeight;
+    const {mountingWidth, mountingHeight} = calcPageRendererSize();
+    pageRenderers[activePageIndex].kresmer.mountingWidth = mountingWidth;
+    pageRenderers[activePageIndex].kresmer.mountingHeight = mountingHeight;
 });
 
 export type fileSelectOrLoadResult = {
@@ -182,6 +183,7 @@ export const vueToastPane = createApp(ToastPane).mount("#divToastPane") as Insta
 
 export function updateWindowTitle()
 {
+    const kresmer = pageRenderers[activePageIndex].kresmer;
     let title = "Kresmer";
     if (kresmer.drawingName) {
         title = `${kresmer.drawingName} - Kresmer`;
@@ -195,6 +197,7 @@ export function updateWindowTitle()
 
 window.onbeforeunload = (event: Event) =>
 {
+    const kresmer = pageRenderers[activePageIndex].kresmer;
     if (!kresmer.isDirty) 
         return undefined;
 
@@ -456,7 +459,7 @@ appCommandExecutor.on("load-drawing", async (drawingData: string, options?: Load
     try {
         let dialogResult: DrawingMergeDialogResult|undefined;
         if (!options?.completionSignal && !kresmer.isEmpty) {
-            dialogResult = (await vueDrawingMergeDialog.show()) ?? undefined;
+            dialogResult = (await vueDrawingMergeDialog.show(kresmer)) ?? undefined;
             if (!dialogResult) {
                 return;
             }//if
@@ -497,7 +500,7 @@ appCommandExecutor.on("export-drawing-to-SVG", () =>
 });//saveDrawing
 
 appCommandExecutor.on("edit-drawing-properties", () => {
-    vueDrawingPropsSidebar.show();
+    vueDrawingPropsSidebar.show(kresmer);
 });
 
 appCommandExecutor.on("edit-app-settings", (appSettings: AppSettings) => {
@@ -521,7 +524,7 @@ export function updateAppSettings(newAppSettings: AppSettings)
 
 appCommandExecutor.on("add-component", async (position?: Position) =>
 {
-    const componentClass = await vueComponentClassSelectionSidebar.show();
+    const componentClass = await vueComponentClassSelectionSidebar.show(kresmer);
     console.debug(`component-class = ${componentClass?.name}`);
 
     if (componentClass) {
@@ -648,7 +651,7 @@ appCommandExecutor.on("align-link-vertices", (linkID?: number) =>
 
 appCommandExecutor.on("connect-connection-point", async (fromElementID: number, fromConnectionPointName: string|number) =>
 {
-    const linkClass = await vueLinkClassSelectionSidebar.show(false);
+    const linkClass = await vueLinkClassSelectionSidebar.show(kresmer, false);
     console.debug(`link-class = ${linkClass?.name}`);
 
     if (linkClass) {
@@ -660,7 +663,7 @@ appCommandExecutor.on("connect-connection-point", async (fromElementID: number, 
 
 appCommandExecutor.on("create-link", async (mousePos?: Position) =>
 {
-    const linkClass = await vueLinkClassSelectionSidebar.show(false);
+    const linkClass = await vueLinkClassSelectionSidebar.show(kresmer, false);
     if (linkClass) {
         const pos = mousePos ? kresmer.applyScreenCTM(mousePos) : {x: kresmer.logicalWidth/2, y: kresmer.logicalHeight/2}
         kresmer.edAPI.startLinkCreation(linkClass, {pos});
@@ -669,7 +672,7 @@ appCommandExecutor.on("create-link", async (mousePos?: Position) =>
 
 appCommandExecutor.on("create-link-bundle", async (mousePos?: Position) =>
 {
-    const linkClass = await vueLinkClassSelectionSidebar.show(true);
+    const linkClass = await vueLinkClassSelectionSidebar.show(kresmer, true);
     if (linkClass) {
         const pos = mousePos ? kresmer.applyScreenCTM(mousePos) : {x: kresmer.logicalWidth/2, y: kresmer.logicalHeight/2}
         kresmer.edAPI.startLinkCreation(linkClass, {pos});
@@ -683,7 +686,7 @@ appCommandExecutor.on("toggle-background-editing-mode", () => {
 
 appCommandExecutor.on("create-area", async (mousePos?: Position) =>
 {
-    const areaClass = await vueAreaClassSelectionSidebar.show(false);
+    const areaClass = await vueAreaClassSelectionSidebar.show(kresmer, false);
     if (areaClass) {
         kresmer.edAPI.createArea(areaClass, mousePos, "screen");
     }//if
@@ -851,7 +854,7 @@ appCommandExecutor.on("connect-to-server",
     }//if
 
     if (forceUI) {
-        connectionParams = await vueBackendConnectionDialog.show(connectionParams, message);
+        connectionParams = await vueBackendConnectionDialog.show(kresmer,connectionParams, message);
         if (!connectionParams) {
             return;
         }//if
