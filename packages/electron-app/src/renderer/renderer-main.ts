@@ -50,7 +50,12 @@ i18next.init({
 });
 
 export const vueTabPane = createApp(TabPane, {
-    pages: [{tabLabel: `${i18next.t("untitled", "Untitled")}-1`}],
+    pages: [
+        {tabLabel: `${i18next.t("untitled", "Untitled")}-1`, icon: "design_services"},
+        {tabLabel: `${i18next.t("untitled", "Untitled")}-2`, icon: "library_books"},
+        {tabLabel: `${i18next.t("untitled", "Untitled")}-3`, icon: "design_services"}
+    ],
+    activePage: 0,
 }).mount("#tabPane") as InstanceType<typeof TabPane>;
 
 export const hints = new Hints;

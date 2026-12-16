@@ -15,8 +15,14 @@
 </script>
 
 <script setup lang="ts">
+    type Page = {
+        tabLabel: string;
+        icon: string;
+    }
+
     /* const props =  */ defineProps<{
-        pages: {tabLabel:string}[];
+        pages: Page[];
+        activePage?: Page | number;
     }>();
 
     const divTabPane = ref<HTMLDivElement>()!;
@@ -28,30 +34,75 @@
         document.body.style.paddingTop = height + "px";
     });
 
+    defineEmits<{
+        (e: 'select', pageIndex: number): void;
+        (e: 'close', pageIndex: number): void;
+    }>();
+
     defineExpose({getHeight});
 </script>
 
 <template>
     <ol ref="divTabPane" class="nav nav-tabs">
-        <li v-for="page in pages" :key="page.tabLabel" class="nav-item">
-            <a class="nav-link" href="#">{{ page.tabLabel }}</a>
+        <li v-for="(page, index) in pages" :key="page.tabLabel" class="nav-item">
+            <span class="nav-link" :class="{active: activePage === page || activePage === index}" 
+                  style="user-select: none;"
+                  @click.left="$emit('select', index)">
+                <span class="material-symbols-outlined">{{ page.icon }}</span>
+                <span style="display: inline-block;">
+                    {{ page.tabLabel }}
+                </span>
+                <button type="button" class="btn-close ms-1" @click.stop="$emit('close', index)"></button>
+            </span>
         </li>
     </ol>
 </template>
 
 <style scoped>
     .nav-tabs {
-        background-color: rgb(240, 240, 240);
-        border: 0;
-    }
-    .nav-item {
-        background-color: white;
-        border: 0;
-        &:hover {
-            border: 0; outline: 0;
+        background-color: rgb(247, 247, 247);
+        --bs-nav-link-color: rgb(166, 166, 166);
+        --bs-nav-tabs-link-active-color: rgb(120, 120, 120);
+        --bs-nav-tabs-link-active-bg: white;
+        --bs-nav-link-padding-x: 0.5rem;
+        --bs-nav-link-padding-y: 0.1rem;
+        --bs-nav-link-font-size: 0.8rem;
+
+        .nav-item {
+            .nav-link {
+                cursor: pointer;
+                &.active {
+                    cursor: default;
+                    .btn-close {
+                        visibility: visible;
+                    }
+                }
+                &:hover {
+                    background-color: rgb(216, 216, 216);
+                    color: rgb(98, 60, 25);
+                    &.active {
+                        color: var(--bs-nav-tabs-link-active-color);
+                        background-color: var(--bs-nav-tabs-link-active-bg);
+                    }
+                    .btn-close {
+                        visibility: visible;
+                    }
+                }
+
+                .material-symbols-outlined {
+                    display: inline-block; 
+                    font-size: 1.2rem; 
+                    margin-right: 0.5rem; 
+                    vertical-align: middle;                
+                }
+
+                .btn-close {
+                    display: inline-block;
+                    padding: 0.1rem;
+                    font-size: 0.5rem;
+                    visibility: hidden;
+                }
+            }
         }
-    }
-    .nav-link {
-        color: rgb(120, 120, 120);
     }
 </style>
