@@ -13,7 +13,7 @@
     "dev:firefox": "cross-env TARGET_BROWSER=firefox vite",
     "i18n": "./i18n.sh",
     "build": "./i18n.sh && pnpm run build:chrome && pnpm run build:firefox",
-    "_build": "tsc -b && vite build",
+    "_build": "vue-tsc -b && vite build",
     "build:chrome": "cross-env TARGET_BROWSER=chrome pnpm run _build",
     "build:firefox": "cross-env TARGET_BROWSER=firefox pnpm run _build",
     "preview": "vite preview",
