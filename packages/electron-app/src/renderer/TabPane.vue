@@ -23,20 +23,20 @@
 
     /* const props =  */ defineProps<{
         pages: ITabData[];
-        activePage?: number;
+        activePageIndex: number;
     }>();
 
     const divTabPane = ref<HTMLDivElement>()!;
     let height = 0;
     function getHeight() {return height}
-
+ 
     onMounted(() => {
         height = divTabPane.value!.clientHeight;
         document.body.style.paddingTop = height + "px";
     });
 
     defineEmits<{
-        (e: 'select', pageIndex: number): void;
+        (e: 'tab-selected', pageIndex: number): void;
         (e: 'close', pageIndex: number): void;
     }>();
 
@@ -46,9 +46,9 @@
 <template>
     <ol ref="divTabPane" class="nav nav-tabs">
         <li v-for="(page, index) in pages" :key="page.label" class="nav-item">
-            <span class="nav-link" :class="{active: activePage === index}" 
+            <span class="nav-link" :class="{active: activePageIndex === index}" 
                   style="user-select: none;"
-                  @click.left="$emit('select', index)">
+                  @click.left="$emit('tab-selected', index)">
                 <span class="material-symbols-outlined">{{ page.icon }}</span>
                 <span style="display: inline-block;">
                     {{ page.label }}

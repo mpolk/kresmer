@@ -6,6 +6,7 @@
  *                        Front-end main script
  ***************************************************************************/
 
+import '../scss/styles.scss';
 import { IpcRendererEvent } from 'electron';
 import { createApp, reactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
@@ -39,8 +40,8 @@ import { URLType } from './URLType';
 import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';
 import BorderClassSelectionDialog from './BorderClassSelectionDialog.vue';
-import '../scss/styles.scss';
 import DrawingRenderer from './DrawingRenderer.js';
+import PageStack from './PageStack.vue';
 
 i18next.init({
     resources: locales, 
@@ -51,22 +52,23 @@ i18next.init({
 });
 
 
-type PageRenderer = DrawingRenderer;
+// type PageRenderer = DrawingRenderer;
 type PageRendererConstructor = typeof DrawingRenderer;
 
 class Page implements ITabData {
-    constructor(public label: string, public icon: string) {
+    constructor(public label: string, public icon: string = '') {
         this.label = label;
         this.icon = icon;
     }//constructor
 
-    private _renderer: PageRenderer | undefined;
+    private _renderer: InstanceType<PageRendererConstructor> | undefined;
     get renderer() { return this._renderer!; } 
 
     setRenderer(constructor: PageRendererConstructor, 
                 mountingElement: HTMLElement, options: ConstructorParameters<typeof constructor>[1]) 
     {
         this._renderer = new constructor(mountingElement, options);
+        this.icon = constructor.iconLigature;
     }//setRenderer
 }//Page
 
@@ -76,10 +78,18 @@ pages.push(
     new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
 );
 
-export const vueTabPane = createApp(TabPane, {
-    pages,
-    activePage: 0,
-}).mount("#tabPane") as InstanceType<typeof TabPane>;
+export const vueTabPane = createApp(TabPane, { pages, activePageIndex, onTabSelected })
+    .mount("#tabPane") as InstanceType<typeof TabPane>;
+export const vuePageStack = createApp(PageStack, { pages, activePageIndex })
+    .mount("#pages") as InstanceType<typeof PageStack>;
+
+function onTabSelected(newIndex: number) {
+    console.debug(`Tab selected: ${newIndex}`);
+    activePageIndex = newIndex;
+    // const kresmer = pages[activePageIndex]!.renderer!.kresmer;
+    // updateUIStatus(kresmer);
+    // updateWindowTitle();
+}//onTabSelected
 
 pages.push(
     new Page(`${i18next.t("untitled", "Untitled")}-2`, DrawingRenderer.iconLigature),
@@ -119,7 +129,7 @@ export const vueStatusBar = createApp(StatusBar, {
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
     
 const appInitData = window.electronAPI.initialAppSettings;
-pages[0]!.setRenderer(DrawingRenderer, document.getElementById("page0")!, {
+pages[0]!.setRenderer(DrawingRenderer, vuePageStack.getPageHtmlElement(0), {
     ...appInitData,
     ...calcPageSize(),
     isEditable: true,
