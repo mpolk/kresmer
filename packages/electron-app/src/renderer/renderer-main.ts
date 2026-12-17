@@ -50,23 +50,41 @@ i18next.init({
     defaultNS: "renderer",
 });
 
-interface Page extends ITabData {
-    renderer?: DrawingRenderer;
+
+type PageRenderer = DrawingRenderer;
+type PageRendererConstructor = typeof DrawingRenderer;
+
+class Page implements ITabData {
+    constructor(public label: string, public icon: string) {
+        this.label = label;
+        this.icon = icon;
+    }//constructor
+
+    private _renderer: PageRenderer | undefined;
+    get renderer() { return this._renderer!; } 
+
+    setRenderer(constructor: PageRendererConstructor, 
+                mountingElement: HTMLElement, options: ConstructorParameters<typeof constructor>[1]) 
+    {
+        this._renderer = new constructor(mountingElement, options);
+    }//setRenderer
 }//Page
 
-const pageRenderers = new Array<DrawingRenderer>();
 let activePageIndex = 0;
-const pages = reactive(new Array<Page>());
+const pages: Page[] = reactive([]);
 pages.push(
-    {label: `${i18next.t("untitled", "Untitled")}-1`, icon: DrawingRenderer.iconLigature},
-    {label: `${i18next.t("untitled", "Untitled")}-2`, icon: DrawingRenderer.iconLigature},
-    {label: `${i18next.t("untitled", "Untitled")}-3`, icon: DrawingRenderer.iconLigature}
+    new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
 );
 
 export const vueTabPane = createApp(TabPane, {
     pages,
     activePage: 0,
 }).mount("#tabPane") as InstanceType<typeof TabPane>;
+
+pages.push(
+    new Page(`${i18next.t("untitled", "Untitled")}-2`, DrawingRenderer.iconLigature),
+    new Page(`${i18next.t("untitled", "Untitled")}-3`, DrawingRenderer.iconLigature)
+);
 
 export const hints = new Hints;
 
@@ -99,17 +117,16 @@ export const statusBarData: StatusBarDisplayData = reactive({
 export const vueStatusBar = createApp(StatusBar, {
     displayData: statusBarData,
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
-
+    
 const appInitData = window.electronAPI.initialAppSettings;
-pageRenderers.push(new DrawingRenderer(document.getElementById("page0")!, {
+pages[0]!.setRenderer(DrawingRenderer, document.getElementById("page0")!, {
     ...appInitData,
-    ...calcPageRendererSize(),
+    ...calcPageSize(),
     isEditable: true,
     backendServerURL: appInitData.server.autoConnect && appInitData.server.url || undefined,
     backendConnectionPassword: appInitData.server.password,
-}));
-
-const kresmer = pageRenderers[0].kresmer;
+});
+const kresmer = pages[0]!.renderer!.kresmer;
 
 function updateUIStatus(kresmer: Kresmer)
 {
@@ -122,9 +139,9 @@ function updateUIStatus(kresmer: Kresmer)
     statusBarData.snappingGranularity = kresmer.snappingGranularity;
 }//updateUIStatus
 
-updateUIStatus(pageRenderers[0].kresmer);
+updateUIStatus(pages[0]!.renderer!.kresmer);
 
-function calcPageRendererSize()
+function calcPageSize()
 {
     const mountingBox = document.body.getBoundingClientRect();
     mountingBox.height -= vueStatusBar.getHeight() + vueTabPane.getHeight();
@@ -132,12 +149,12 @@ function calcPageRendererSize()
         mountingWidth: mountingBox.width,
         mountingHeight: mountingBox.height,
     }
-}//calcPageRendererSize
+}//calcPageSize
 
 window.addEventListener("resize", () => {
-    const {mountingWidth, mountingHeight} = calcPageRendererSize();
-    pageRenderers[activePageIndex].kresmer.mountingWidth = mountingWidth;
-    pageRenderers[activePageIndex].kresmer.mountingHeight = mountingHeight;
+    const {mountingWidth, mountingHeight} = calcPageSize();
+    pages[activePageIndex]!.renderer!.kresmer.mountingWidth = mountingWidth;
+    pages[activePageIndex]!.renderer!.kresmer.mountingHeight = mountingHeight;
 });
 
 export type fileSelectOrLoadResult = {
@@ -195,7 +212,7 @@ export const vueToastPane = createApp(ToastPane).mount("#divToastPane") as Insta
 
 export function updateWindowTitle()
 {
-    const kresmer = pageRenderers[activePageIndex].kresmer;
+    const kresmer = pages[activePageIndex]!.renderer!.kresmer;
     let title = "Kresmer";
     if (kresmer.drawingName) {
         title = `${kresmer.drawingName} - Kresmer`;
@@ -209,7 +226,7 @@ export function updateWindowTitle()
 
 window.onbeforeunload = (event: Event) =>
 {
-    const kresmer = pageRenderers[activePageIndex].kresmer;
+    const kresmer = pages[activePageIndex]!.renderer!.kresmer;
     if (!kresmer.isDirty) 
         return undefined;
 
