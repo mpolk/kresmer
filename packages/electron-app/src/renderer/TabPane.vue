@@ -80,7 +80,7 @@
                 }
                 &:hover {
                     background-color: rgb(216, 216, 216);
-                    color: rgb(98, 60, 25);
+                    color: rgb(92, 69, 49);
                     &.active {
                         color: var(--bs-nav-tabs-link-active-color);
                         background-color: var(--bs-nav-tabs-link-active-bg);

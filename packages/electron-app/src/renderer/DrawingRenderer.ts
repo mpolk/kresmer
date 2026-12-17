@@ -18,4 +18,5 @@ export default class DrawingRenderer {
     }//ctor
 
     public readonly kresmer: Kresmer;
+    public static readonly iconLigature = 'design_services';
 }//DrawingRenderer

@@ -50,13 +50,17 @@ i18next.init({
     defaultNS: "renderer",
 });
 
+interface Page extends ITabData {
+    renderer?: DrawingRenderer;
+}//Page
+
 const pageRenderers = new Array<DrawingRenderer>();
 let activePageIndex = 0;
-const pages = reactive(new Array<ITabData>());
+const pages = reactive(new Array<Page>());
 pages.push(
-    {label: `${i18next.t("untitled", "Untitled")}-1`, icon: "design_services"},
-    {label: `${i18next.t("untitled", "Untitled")}-2`, icon: "library_books"},
-    {label: `${i18next.t("untitled", "Untitled")}-3`, icon: "design_services"}
+    {label: `${i18next.t("untitled", "Untitled")}-1`, icon: DrawingRenderer.iconLigature},
+    {label: `${i18next.t("untitled", "Untitled")}-2`, icon: DrawingRenderer.iconLigature},
+    {label: `${i18next.t("untitled", "Untitled")}-3`, icon: DrawingRenderer.iconLigature}
 );
 
 export const vueTabPane = createApp(TabPane, {
