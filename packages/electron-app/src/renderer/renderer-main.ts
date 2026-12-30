@@ -11,7 +11,6 @@ import { IpcRendererEvent } from 'electron';
 import { createApp, reactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
 import locales from 'virtual:i18next-loader';
-import TabPane, { ITabData } from './TabPane.vue';
 import Hints from './Hints';
 import StatusBar from './StatusBar.vue';
 import ToastPane from './ToastPane.vue';
@@ -41,7 +40,7 @@ import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';
 import BorderClassSelectionDialog from './BorderClassSelectionDialog.vue';
 import DrawingRenderer from './DrawingRenderer.js';
-import PageStack from './PageStack.vue';
+import PageStack, { ITabData } from './PageStack.vue';
 
 i18next.init({
     resources: locales, 
@@ -78,9 +77,7 @@ pages.push(
     new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
 );
 
-export const vueTabPane = createApp(TabPane, { pages, activePageIndex, onTabSelected })
-    .mount("#tabPane") as InstanceType<typeof TabPane>;
-export const vuePageStack = createApp(PageStack, { pages, activePageIndex })
+export const vuePageStack = createApp(PageStack, { pages, activePageIndex, onTabSelected })
     .mount("#pages") as InstanceType<typeof PageStack>;
 
 function onTabSelected(newIndex: number) {
@@ -154,7 +151,7 @@ updateUIStatus(pages[0]!.renderer!.kresmer);
 function calcPageSize()
 {
     const mountingBox = document.body.getBoundingClientRect();
-    mountingBox.height -= vueStatusBar.getHeight() + vueTabPane.getHeight();
+    mountingBox.height -= vueStatusBar.getHeight() + vuePageStack.getTabPaneHeight();
     return {
         mountingWidth: mountingBox.width,
         mountingHeight: mountingBox.height,
