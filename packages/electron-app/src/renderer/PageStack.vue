@@ -21,12 +21,12 @@
 
 <script setup lang="ts">
 
-    const props = defineProps<{
+    /* const props = */ defineProps<{
         pages: ITabData[];
-        activePageIndex: number;
     }>();
 
     const pageRefs = useTemplateRef<HTMLDivElement[]>("pages")!;
+    const activePageIndex = ref(0);
 
     function getPageHtmlElement(index: number): HTMLDivElement 
     {
@@ -35,7 +35,7 @@
     
     function getActivePageHtmlElement(): HTMLDivElement 
     {
-        return pageRefs.value![props.activePageIndex];
+        return pageRefs.value![activePageIndex.value];
     }//getActivePageHtmlElement
 
     const divTabPane = ref<HTMLDivElement>()!;
@@ -47,7 +47,16 @@
         document.body.style.paddingTop = tabPaneHeight + "px";
     });
 
-    defineEmits<{
+    function onTabSelected(newIndex: number) {
+        if (newIndex !== activePageIndex.value) {
+            activePageIndex.value = newIndex;
+            // document.body.style.paddingTop = tabPaneHeight + "px";
+            // getActivePageHtmlElement().scrollIntoView({behavior: "smooth"});
+            emit('tab-selected', newIndex);
+        }
+    }//onTabSelected
+
+    const emit = defineEmits<{
         (e: 'tab-selected', pageIndex: number): void;
         (e: 'close', pageIndex: number): void;
     }>();
@@ -60,7 +69,7 @@
         <li v-for="(page, index) in pages" :key="page.label" class="nav-item">
             <span class="nav-link" :class="{active: activePageIndex === index}" 
                   style="user-select: none;"
-                  @click.left="$emit('tab-selected', index)">
+                  @click.left="onTabSelected(index)">
                 <span class="material-symbols-outlined">{{ page.icon }}</span>
                 <span style="display: inline-block;">
                     {{ page.label }}

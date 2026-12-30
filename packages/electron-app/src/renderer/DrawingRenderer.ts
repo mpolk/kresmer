@@ -7,10 +7,11 @@
  ***************************************************************************/
 
 import Kresmer, { KresmerInitOptions } from 'kresmer';
+import { markRaw } from 'vue';
 
 export default class DrawingRenderer {
     constructor(public readonly mountPoint: HTMLElement, options: KresmerInitOptions) {
-        this.kresmer = new Kresmer(mountPoint, options);
+        this.kresmer = markRaw(new Kresmer(mountPoint, options));
 
         if (this.kresmer.backendConnection) {
             window.electronAPI.backendServerConnected();

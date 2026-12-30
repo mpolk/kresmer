@@ -8,7 +8,7 @@
 
 import '../scss/styles.scss';
 import { IpcRendererEvent } from 'electron';
-import { createApp, reactive, shallowReactive, toRaw } from 'vue';
+import { createApp, reactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
 import locales from 'virtual:i18next-loader';
 import Hints from './Hints';
@@ -72,12 +72,12 @@ class Page implements ITabData {
 }//Page
 
 let activePageIndex = 0;
-const pages: Page[] = shallowReactive([]);
+const pages: Page[] = reactive([]);
 pages.push(
     new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
 );
 
-export const vuePageStack = createApp(PageStack, { pages, activePageIndex, onTabSelected })
+export const vuePageStack = createApp(PageStack, { pages, onTabSelected })
     .mount("#pages") as InstanceType<typeof PageStack>;
 
 function onTabSelected(newIndex: number) {
@@ -228,6 +228,7 @@ export function updateWindowTitle()
         title = `*${title}`;
     }//if
     window.document.title = title;
+    pages[activePageIndex]!.label = kresmer.drawingName;
 }//updateWindowTitle
 
 
