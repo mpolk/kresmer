@@ -8,7 +8,7 @@
 
 import '../scss/styles.scss';
 import { IpcRendererEvent } from 'electron';
-import { createApp, reactive, toRaw } from 'vue';
+import { createApp, reactive, shallowReactive, toRaw } from 'vue';
 import i18next, {t} from 'i18next';
 import locales from 'virtual:i18next-loader';
 import Hints from './Hints';
@@ -72,7 +72,7 @@ class Page implements ITabData {
 }//Page
 
 let activePageIndex = 0;
-const pages: Page[] = reactive([]);
+const pages: Page[] = shallowReactive([]);
 pages.push(
     new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
 );
