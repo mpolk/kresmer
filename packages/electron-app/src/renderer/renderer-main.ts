@@ -40,7 +40,7 @@ import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';
 import BorderClassSelectionDialog from './BorderClassSelectionDialog.vue';
 import DrawingRenderer from './DrawingRenderer.js';
-import PageStack, { ITabData } from './PageStack.vue';
+import PageStack from './PageStack.vue';
 
 i18next.init({
     resources: locales, 
@@ -52,9 +52,9 @@ i18next.init({
 
 
 // type PageRenderer = DrawingRenderer;
-type PageRendererConstructor = typeof DrawingRenderer;
+export type PageRendererConstructor = typeof DrawingRenderer;
 
-class Page implements ITabData {
+export class Page {
     constructor(public label: string, public icon: string = '') {
         this.label = label;
         this.icon = icon;
@@ -72,26 +72,12 @@ class Page implements ITabData {
 }//Page
 
 let activePageIndex = 0;
+let nUntitledPages = 0;
 const pages: Page[] = reactive([]);
-pages.push(
-    new Page(`${i18next.t("untitled", "Untitled")}-1`, DrawingRenderer.iconLigature),
-);
+createDrawingPage();
 
 export const vuePageStack = createApp(PageStack, { pages, onTabSelected })
     .mount("#pages") as InstanceType<typeof PageStack>;
-
-function onTabSelected(newIndex: number) {
-    console.debug(`Tab selected: ${newIndex}`);
-    activePageIndex = newIndex;
-    // const kresmer = pages[activePageIndex]!.renderer!.kresmer;
-    // updateUIStatus(kresmer);
-    // updateWindowTitle();
-}//onTabSelected
-
-pages.push(
-    new Page(`${i18next.t("untitled", "Untitled")}-2`, DrawingRenderer.iconLigature),
-    new Page(`${i18next.t("untitled", "Untitled")}-3`, DrawingRenderer.iconLigature)
-);
 
 export const hints = new Hints;
 
@@ -126,14 +112,35 @@ export const vueStatusBar = createApp(StatusBar, {
 }).mount("#statusBar") as InstanceType<typeof StatusBar>;
     
 const appInitData = window.electronAPI.initialAppSettings;
-pages[0]!.setRenderer(DrawingRenderer, vuePageStack.getPageHtmlElement(0), {
-    ...appInitData,
-    ...calcPageSize(),
-    isEditable: true,
-    backendServerURL: appInitData.server.autoConnect && appInitData.server.url || undefined,
-    backendConnectionPassword: appInitData.server.password,
-});
+initDrawingPage(0);
 const kresmer = pages[0]!.renderer!.kresmer;
+
+function createDrawingPage(title?: string) {
+    pages.push(
+        new Page(title || `${i18next.t("untitled", "Untitled")}-${++nUntitledPages}`, DrawingRenderer.iconLigature),
+    );
+}//createDrawingPage
+
+function initDrawingPage(pageIndex: number)
+{
+    pages[pageIndex]!.setRenderer(DrawingRenderer, vuePageStack.getPageHtmlElement(pageIndex), {
+        ...appInitData,
+        ...calcPageSize(),
+        isEditable: true,
+        backendServerURL: appInitData.server.autoConnect && appInitData.server.url || undefined,
+        backendConnectionPassword: appInitData.server.password,
+    });
+    pages[pageIndex]!.renderer.kresmer.drawingName = pages[pageIndex]!.label;
+}//initDrawingPage
+
+
+function onTabSelected(newIndex: number) {
+    console.debug(`Tab selected: ${newIndex}`);
+    activePageIndex = newIndex;
+    const kresmer = pages[activePageIndex]!.renderer!.kresmer;
+    updateUIStatus(kresmer);
+    updateWindowTitle();
+}//onTabSelected
 
 function updateUIStatus(kresmer: Kresmer)
 {
@@ -472,22 +479,8 @@ appCommandExecutor.on("load-library", async(libData: string, options?: LoadLibra
 });//loadLibrary
 
 appCommandExecutor.on("create-new-drawing", async() => {
-    if (kresmer.isDirty) {
-        const reply = await vueMessageBox.ask("The drawing is modified. Save it before replacing with a new one?", 
-                                             {buttons: MessageBoxButtons.YES_NO_CANCEL});
-        switch (reply) {
-            case MessageBoxResult.YES: {
-                const dwgData = kresmer.saveDrawing();
-                if (!await window.electronAPI.saveDrawing(dwgData))
-                    return;
-                break;
-            }
-            case MessageBoxResult.CANCEL:
-                return;
-        }//switch
-    }//if
-
-    kresmer.eraseContent();
+    createDrawingPage();
+    initDrawingPage(pages.length - 1);
     updateWindowTitle();
 });//create-new-drawing
 
@@ -931,7 +924,10 @@ window.electronAPI.loadInitialLibraries().then(libData => {
 }).then(() => {
     return window.electronAPI.loadInitialDrawing();
 }).then(dwgData => {
-    return dwgData ? kresmer.loadDrawing(dwgData) : Promise.resolve(false);
+    if (!dwgData)
+        return Promise.resolve(false);
+    nUntitledPages = 0;
+    return kresmer.loadDrawing(dwgData);
 }).then(() => {
     window.electronAPI.signalReadiness();
 });

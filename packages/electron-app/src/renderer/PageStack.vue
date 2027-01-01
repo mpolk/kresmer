@@ -8,21 +8,17 @@
 
 <script lang="ts">
     import { onMounted, ref, useTemplateRef } from 'vue';
+    import type { Page } from './renderer-main';
 
     export default {
         name: "PageStack",
-    }
-
-    export interface ITabData {
-        label: string;
-        icon: string;
     }
 </script>
 
 <script setup lang="ts">
 
     /* const props = */ defineProps<{
-        pages: ITabData[];
+        pages: Page[];
     }>();
 
     const pageRefs = useTemplateRef<HTMLDivElement[]>("pages")!;
