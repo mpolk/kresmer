@@ -192,8 +192,9 @@ overrides:
   fast-uri@>=3.0.0 <3.1.9: ^3.1.9
   fast-uri@>=3.1.2 <3.1.6: ^3.1.6
   fast-uri@>=3.1.3 <3.1.6: ^3.1.6
-  glob@<=14.0.5: ^14.0.6
-  glob@>=9.0.0 <=14.0.1: ^14.0.2
+  glob@<=14.0.5: ^15.0.14
+  glob@>=9.0.0 <=14.0.1: ^15.0.14
+  glob@>=9.2.0 <15.0.14: ^15.0.14
   i18next@<26.3.4: ^26.3.4
   markdown-it@<14.3.3: ^14.3.3
   minimatch@>=11.0.6 <=11.0.9: ^11.0.10
@@ -404,8 +405,8 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0
       electron:
-        specifier: ^45.8.2
-        version: 45.8.2(supports-color@11.0.0)
+        specifier: ^45.8.3
+        version: 45.8.3(supports-color@11.0.0)
       electron-builder:
         specifier: ^26.18.0
         version: 26.18.0(electron-builder-squirrel-windows@26.18.0)(supports-color@11.0.0)
@@ -431,8 +432,8 @@ importers:
         specifier: ^1.109.0
         version: 1.109.0
       start-server-and-test:
-        specifier: ^3.0.13
-        version: 3.0.13(supports-color@11.0.0)
+        specifier: ^3.0.14
+        version: 3.0.14(supports-color@11.0.0)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@swc/core@1.16.32)(@types/node@26.6.12)(typescript@6.0.3)
@@ -881,11 +882,11 @@ packages:
     resolution: {integrity: sha512-IkO+/KEUvwbVpiURZg+P7zF74z5Jxe0UgJxVni+RtoHQ6IZieXaO02kmadomap/q+l6bc/jdPGGqTjhuZnuz1Q==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  '@formatjs/icu-messageformat-parser@3.5.23':
-    resolution: {integrity: sha512-iB1fYfhtSGd8uH9A8b1m01Ujcv6QtQnJasefP3jPApmz72L/zNipzf3BdoinTMd1xuviVChjUJWL60iTwjUQ+w==}
+  '@formatjs/icu-messageformat-parser@3.5.24':
+    resolution: {integrity: sha512-1gjHwcQ+lAWoWcUbMYT8CMq+IRLJUsrHduWgeHrLpySeY5EugD5yIEIcwgysPM3rvnC1OL2Vbxg5Al03igGidg==}
 
-  '@formatjs/icu-skeleton-parser@2.1.13':
-    resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
+  '@formatjs/icu-skeleton-parser@2.2.0':
+    resolution: {integrity: sha512-aFO/ICKVRpulG8b4dIh5cIGwmV1WoYcWyQPWaf4NNg5THV6dt1audtbXiN7P18sviOBy5hOj9J024gwWZ+O0gQ==}
 
   '@gerrit0/mini-shiki@3.23.0':
     resolution: {integrity: sha512-bEMORlG0cqdjVyCEuU0cDQbORWX+kYCeo0kV1lbxF5bt4r7SID2l9bqsxJEM0zndaxpOUT7riCyIVEuqq/Ynxg==}
@@ -996,8 +997,8 @@ packages:
       '@types/node':
         optional: true
 
-  '@isaacs/nonrecursive-glob-match@1.1.14':
-    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
+  '@isaacs/nonrecursive-glob-match@1.1.15':
+    resolution: {integrity: sha512-k5L4bTNYePBv0vodIwXOLYyhJRHKI+V0imNgqVNZSAPf7m7Lsrt+4LwmiPAUAkFeNl/d5/V9c59S/IPSreedNg==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1389,8 +1390,8 @@ packages:
   '@swc/counter@0.1.3':
     resolution: {integrity: sha512-e2BR4lsJkkRlKZ/qCHPw9ZaSxc0MVUd7gtbtaB7aMvHeJVYe8sOB8DBZkP2DtISHGSku9sCK6T6cnY0CtXrOCQ==}
 
-  '@swc/types@0.1.28':
-    resolution: {integrity: sha512-V6Mnml8v09QALx6K0elJ7o9K/MkVDtW3t6L+7Ou/JcWtb3xwId2AH4FeOceySd2JaO87IMw4+6vSZxLm34LPbw==}
+  '@swc/types@0.1.29':
+    resolution: {integrity: sha512-iPf1IuvjO6mWt3CNIavBdzWBEIIt5KSjKUsJAqQyycf0i71agXktegDNQEjS3WZmOBqCrl8bi3jXihD2FmUYcg==}
 
   '@szmarczak/http-timer@4.0.6':
     resolution: {integrity: sha512-4BAffykYOgO+5nzBWYwE3W90sBgLJoUPRWWcL8wlyiM8IB8ipJz3UMJ9KXQd1RKQXpKp8Tutn80HZtWsu2u76w==}
@@ -2311,15 +2312,15 @@ packages:
   electron-publish@26.18.0:
     resolution: {integrity: sha512-MagnqaZSALSWjcdKu5HEVhYUZD/2BDL3q7XzrqWwub6gf/UfD3ItMgmthVDv9w5y9E0gH1C3JWqKaXwf6f4ROg==}
 
-  electron-to-chromium@1.5.515:
-    resolution: {integrity: sha512-WF3ablRiaduQgpJUG2CaaZE/mE9KoJJoe7vbcZ8SgxD1eo3iSEANlgo7UOl34qFxhsFjxq+/9AISR3ySEnrdqw==}
+  electron-to-chromium@1.5.517:
+    resolution: {integrity: sha512-xLabu7/GolFWpERFLb/RNIVTAsOEmMfWHcCwFnv0I5yqs9O5FMpMxrmSiceqan+qmqLP9JxM9BLVB0TCzVGAqw==}
 
   electron-winstaller@5.4.0:
     resolution: {integrity: sha512-bO3y10YikuUwUuDUQRM4KfwNkKhnpVO7IPdbsrejwN9/AABJzzTQ4GeHwyzNSrVO+tEH3/Np255a3sVZpZDjvg==}
     engines: {node: '>=8.0.0'}
 
-  electron@45.8.2:
-    resolution: {integrity: sha512-m8Nk0X0bvjDBzMiFaOAW55ZuL/Bd8E76RpWfKCLDnQSNck+pVjAVybLfSAd5ju6boPpZsetOKpTs/7/RND9mTQ==}
+  electron@45.8.3:
+    resolution: {integrity: sha512-Vw6IddBVwV6xCBpdLPOl7aPUUhLI7ZWbA7733YU1TXKj16d2tJ+5/6IsRA9K37Y9JtHNDE7NRn6ufcHYH8KrtA==}
     engines: {node: '>= 22.12.0'}
     hasBin: true
 
@@ -2666,12 +2667,8 @@ packages:
   glob-to-regexp@0.4.1:
     resolution: {integrity: sha512-lkX1HJXwyMcprw/5YUZc2s7DrpAiHB21/V+E1rHUrVNokkvB6bqMzT0VfV6/86ZNabt1k14YOIaT7nDvOX3Iiw==}
 
-  glob@14.0.9:
-    resolution: {integrity: sha512-b/6Wnp44YaDWEjgsUduPeOq2X/1/ZvhRpSOwKI5+QpCtLKGpCydMXuQDcmiqFOVosTOoI+g7vXwZrmpz9bU9Lw==}
-    engines: {node: 18 || 20 || >=22}
-
-  glob@15.0.19:
-    resolution: {integrity: sha512-klfcn3NaIa3/5dgz/1N6tNPZM9MmJEM0i/zTgX1LELogMMDRN8vbWdeuJ8Z6kg2wrQHZ93nTOwvkTqciLPfuPw==}
+  glob@15.0.20:
+    resolution: {integrity: sha512-zbhDoU5polLwHCs+HMtGxj9JmcOtIu/hZu1nJ2l5HPpG/63m5/RN+hxbbrkQ482YYTgcOLiU0XL8tTuHACVrzQ==}
     engines: {node: 20 || >=22}
 
   global-agent@3.0.0:
@@ -3166,10 +3163,6 @@ packages:
     resolution: {integrity: sha512-tqNXrS78oMOE73NMxK4EMLQsQowWf8jKooH9g7xPavRT706R6bkQJ6DY2Te7QukaZsulxa30wQ7bk0pm4XiHmA==}
     engines: {node: '>=8'}
 
-  lru-cache@11.6.8:
-    resolution: {integrity: sha512-i5hM0ZXY5JtjWdztpdosleuUR+K6aeGoSVFH/Z7lDjIqUnnBtE/2HtDUvlunLvWM1o/iGRUmjzV6mN1iDgtCyA==}
-    engines: {node: 20 || >=22}
-
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
 
@@ -3189,8 +3182,8 @@ packages:
   make-error@1.3.6:
     resolution: {integrity: sha512-s8UhlNe7vPKomQhC1qFelMokr/Sc3AgNbso3n74mVPA5LTZwkB9NlXf4XPamLxJE8h0gh73rM94xvwRT2CVInw==}
 
-  markdown-it@14.4.1:
-    resolution: {integrity: sha512-KFqjOFGluW/tQMBPHE5zlbnroHGUZ0Rfy/tClt+V6o9/j/vxGfFs3pSaNb7RlLeinYRtSeFYBqjSN43G7fsclQ==}
+  markdown-it@14.5.0:
+    resolution: {integrity: sha512-DaTE4V8FklYoFnYiMocYyV5RDAGU+SRrInH481PvKFCZD7txEFQAsLBBevPlF4ImeegKTdWoQnThKHOcm8xYVw==}
     hasBin: true
 
   marked-terminal@7.3.1:
@@ -3277,10 +3270,6 @@ packages:
   minimist@1.2.8:
     resolution: {integrity: sha512-2yyAR8qBkN3YuheJanUpWC5U3bb5osDywNB8RzDVlDwDHbocAJveqqj1u8+SVD7jkWT4yvsHCpWqqWqAxb0zCA==}
 
-  minipass@7.1.3:
-    resolution: {integrity: sha512-tEBHqDnIoM/1rXME1zgka9g6Q2lcoCkxHLuc7ODJ5BxbP5d4c2Z5cGgtXAku59200Cx7diuHTOYfSBD8n6mm8A==}
-    engines: {node: '>=16 || 14 >=14.17'}
-
   mkdirp@0.5.6:
     resolution: {integrity: sha512-FP+p8RB8OWpF3YZBCrP5gtADmtXApB5AMLn+vdyA+PyxCjrCs00mjyUozssO33cwDeT3wNGdLxJ5M//YqtHAJw==}
     hasBin: true
@@ -3355,8 +3344,8 @@ packages:
   node-int64@0.4.0:
     resolution: {integrity: sha512-O5lz91xSOeoXP6DulyHfllpq+Eg00MWitZIbtPfoSEvqIHdl5gfcY6hYzDWnj0qD5tz52PI08u9qUvSVeUBeHw==}
 
-  node-releases@2.0.71:
-    resolution: {integrity: sha512-cStaBkGexA4a3nKGgUOEwSMTmRkRtj6KQGFAPpa/erYWTA72Hkc63mAP1pAC+TA96cdXdGbX5mKDojzdqRR1Kg==}
+  node-releases@2.0.72:
+    resolution: {integrity: sha512-DfKVDIpTT6idibqkOHHrgDpjY30KNm2NDr1i4pTFwDxkhS4C+9ydkx0IAV9WVMYc5kBtCsNTgTc2BXPcdRELDw==}
     engines: {node: '>=18'}
 
   nopt@9.0.0:
@@ -3474,10 +3463,6 @@ packages:
 
   path-posix@1.0.0:
     resolution: {integrity: sha512-1gJ0WpNIiYcQydgg3Ed8KzvIqTsDpNwq+cjBCssvBtuTWjEqY1AW+i+OepiEMqDCzyro9B2sLAe4RBPajMYFiA==}
-
-  path-scurry@3.0.3:
-    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
-    engines: {node: 18 || 20 || >=22}
 
   path-scurry@4.1.8:
     resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
@@ -3871,8 +3856,8 @@ packages:
     engines: {node: '>=0.10.0'}
     hasBin: true
 
-  start-server-and-test@3.0.13:
-    resolution: {integrity: sha512-Zlgm0u/S+J9XOPljvr2M/cOWCG4BasrNLnBBr/rCK/EWmmTF2c5+P4CCALQNwwmJHovvgsS8aGlmze2ybYUn3g==}
+  start-server-and-test@3.0.14:
+    resolution: {integrity: sha512-O6zDpg8S/5Gsi7LgbML7U6N9BgbVJibuSGTSN6IGV0Y0iN2CzIa+yGAfgOJfWTrpjd+pkeecuac70BppUxMluA==}
     engines: {node: ^22 || >=24}
     hasBin: true
 
@@ -3939,8 +3924,8 @@ packages:
   symlink-or-copy@1.3.1:
     resolution: {integrity: sha512-0K91MEXFpBUaywiwSSkmKjnGcasG/rVBXFLJz5DrgGabpYD6N+3yZrfD6uUIfpuTu65DZLHi7N8CizHc07BPZA==}
 
-  systeminformation@5.33.44:
-    resolution: {integrity: sha512-Yy3EuYXaWFza3MlJMNKEMqBc+bRfutw0md+oEx6NMDKPRvubxDunhTCg4HZyoyD67ctMwxdVLQAF+l1pY6k5vQ==}
+  systeminformation@5.33.47:
+    resolution: {integrity: sha512-R+z397LyktrWevfplrKROit2DyX2UNcRf+C0+NiBL+8V9KsTB8089b5zmSOzts623GLPK/uqIRwTdYU71hQ07Q==}
     engines: {node: '>=10.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
@@ -4792,7 +4777,7 @@ snapshots:
   '@electron/asar@3.4.1':
     dependencies:
       commander: 5.1.0
-      glob: 14.0.9
+      glob: 15.0.20
       minimatch: 3.1.5
 
   '@electron/fuses@1.8.0':
@@ -5012,11 +4997,11 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@formatjs/icu-messageformat-parser@3.5.23':
+  '@formatjs/icu-messageformat-parser@3.5.24':
     dependencies:
-      '@formatjs/icu-skeleton-parser': 2.1.13
+      '@formatjs/icu-skeleton-parser': 2.2.0
 
-  '@formatjs/icu-skeleton-parser@2.1.13': {}
+  '@formatjs/icu-skeleton-parser@2.2.0': {}
 
   '@gerrit0/mini-shiki@3.23.0':
     dependencies:
@@ -5114,7 +5099,7 @@ snapshots:
     optionalDependencies:
       '@types/node': 26.6.12
 
-  '@isaacs/nonrecursive-glob-match@1.1.14': {}
+  '@isaacs/nonrecursive-glob-match@1.1.15': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
@@ -5385,7 +5370,7 @@ snapshots:
   '@swc/core@1.16.32':
     dependencies:
       '@swc/counter': 0.1.3
-      '@swc/types': 0.1.28
+      '@swc/types': 0.1.29
     optionalDependencies:
       '@swc/core-darwin-arm64': 1.16.32
       '@swc/core-darwin-x64': 1.16.32
@@ -5402,7 +5387,7 @@ snapshots:
 
   '@swc/counter@0.1.3': {}
 
-  '@swc/types@0.1.28':
+  '@swc/types@0.1.29':
     dependencies:
       '@swc/counter': 0.1.3
 
@@ -6095,8 +6080,8 @@ snapshots:
     dependencies:
       baseline-browser-mapping: 2.11.46
       caniuse-lite: 1.0.30001835
-      electron-to-chromium: 1.5.515
-      node-releases: 2.0.71
+      electron-to-chromium: 1.5.517
+      node-releases: 2.0.72
       update-browserslist-db: 1.4.1(browserslist@4.30.0)
 
   buffer-from@1.1.2: {}
@@ -6414,7 +6399,7 @@ snapshots:
       proxy-from-env: 1.0.0
       request-progress: 3.0.0
       supports-color: 8.1.1
-      systeminformation: 5.33.44
+      systeminformation: 5.33.47
       tmp: 0.2.7
       tree-kill: 1.2.2
       untildify: 4.0.0
@@ -6613,7 +6598,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron-to-chromium@1.5.515: {}
+  electron-to-chromium@1.5.517: {}
 
   electron-winstaller@5.4.0(supports-color@11.0.0):
     dependencies:
@@ -6627,7 +6612,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  electron@45.8.2(supports-color@11.0.0):
+  electron@45.8.3(supports-color@11.0.0):
     dependencies:
       '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.1(supports-color@11.0.0)
@@ -7102,13 +7087,7 @@ snapshots:
 
   glob-to-regexp@0.4.1: {}
 
-  glob@14.0.9:
-    dependencies:
-      minimatch: 11.0.31
-      minipass: 7.1.3
-      path-scurry: 3.0.3
-
-  glob@15.0.19:
+  glob@15.0.20:
     dependencies:
       minimatch: 11.0.31
       path-scurry: 4.1.8
@@ -7262,7 +7241,7 @@ snapshots:
   i18next-cli@1.100.1(@types/node@26.6.12)(react@19.3.1)(typescript@6.0.3):
     dependencies:
       '@croct/json5-parser': 0.2.2
-      '@formatjs/icu-messageformat-parser': 3.5.23
+      '@formatjs/icu-messageformat-parser': 3.5.24
       '@inquirer/confirm': 8.0.3(@types/node@26.6.12)
       '@inquirer/input': 7.0.3(@types/node@26.6.12)
       '@inquirer/password': 7.0.3(@types/node@26.6.12)
@@ -7270,7 +7249,7 @@ snapshots:
       '@swc/core': 1.16.32
       chokidar: 6.0.1
       commander: 15.1.0
-      glob: 15.0.19
+      glob: 15.0.20
       html-parse-stringify: 4.0.1
       i18next: 27.2.17(typescript@6.0.3)
       i18next-resources-for-ts: 2.1.2
@@ -7598,8 +7577,6 @@ snapshots:
 
   lowercase-keys@2.0.0: {}
 
-  lru-cache@11.6.8: {}
-
   lru-cache@5.1.1:
     dependencies:
       yallist: 3.1.1
@@ -7620,7 +7597,7 @@ snapshots:
 
   make-error@1.3.6: {}
 
-  markdown-it@14.4.1:
+  markdown-it@14.5.0:
     dependencies:
       argparse: 2.0.1
       entities: 4.5.0
@@ -7685,7 +7662,7 @@ snapshots:
 
   minimatch@11.0.31:
     dependencies:
-      '@isaacs/nonrecursive-glob-match': 1.1.14
+      '@isaacs/nonrecursive-glob-match': 1.1.15
       brace-expansion: 5.1.6
 
   minimatch@3.1.5:
@@ -7697,8 +7674,6 @@ snapshots:
       brace-expansion: 2.1.8
 
   minimist@1.2.8: {}
-
-  minipass@7.1.3: {}
 
   mkdirp@0.5.6:
     dependencies:
@@ -7776,7 +7751,7 @@ snapshots:
 
   node-int64@0.4.0: {}
 
-  node-releases@2.0.71: {}
+  node-releases@2.0.72: {}
 
   nopt@9.0.0:
     dependencies:
@@ -7883,11 +7858,6 @@ snapshots:
   path-key@3.1.1: {}
 
   path-posix@1.0.0: {}
-
-  path-scurry@3.0.3:
-    dependencies:
-      lru-cache: 11.6.8
-      minipass: 7.1.3
 
   path-scurry@4.1.8: {}
 
@@ -8089,15 +8059,15 @@ snapshots:
 
   rimraf@2.6.3:
     dependencies:
-      glob: 14.0.9
+      glob: 15.0.20
 
   rimraf@3.0.2:
     dependencies:
-      glob: 14.0.9
+      glob: 15.0.20
 
   rimraf@5.0.10:
     dependencies:
-      glob: 14.0.9
+      glob: 15.0.20
 
   roarr@2.15.4:
     dependencies:
@@ -8280,7 +8250,7 @@ snapshots:
       safer-buffer: 2.1.2
       tweetnacl: 0.14.5
 
-  start-server-and-test@3.0.13(supports-color@11.0.0):
+  start-server-and-test@3.0.14(supports-color@11.0.0):
     dependencies:
       arg: 5.0.2
       check-more-types: 2.24.0
@@ -8368,7 +8338,7 @@ snapshots:
 
   symlink-or-copy@1.3.1: {}
 
-  systeminformation@5.33.44: {}
+  systeminformation@5.33.47: {}
 
   tagged-tag@1.0.0: {}
 
@@ -8505,7 +8475,7 @@ snapshots:
     dependencies:
       '@gerrit0/mini-shiki': 3.23.0
       lunr: 2.3.9
-      markdown-it: 14.4.1
+      markdown-it: 14.5.0
       minimatch: 11.0.31
       typescript: 6.0.3
       yaml: 2.9.1
@@ -8746,7 +8716,7 @@ snapshots:
   vite-plugin-i18next-loader@4.1.0(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.1)):
     dependencies:
       dot-prop: 10.2.0
-      glob: 14.0.9
+      glob: 15.0.20
       js-yaml: 4.3.3
       marked: 18.4.5
       marked-terminal: 7.3.1(marked@18.4.5)
