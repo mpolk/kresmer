@@ -17,7 +17,6 @@ export interface LoadLibraryOptions {
 
 export interface LoadDrawingOptions {
     drawingFileName?: string, 
-    mergeOptions?: DrawingMergeOptions,
     completionSignal?: number,
 }//LoadDrawingOptions
 

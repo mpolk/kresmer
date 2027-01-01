@@ -27,8 +27,7 @@ import Kresmer, {
  } from 'kresmer';
 import { AppCommandExecutor, LoadDrawingOptions, LoadLibraryOptions, MergeDrawingOptions } from './AppCommands';
 import MessageBox from './message-box.vue';
-import DrawingMergeDialog from './DrawingMergeDialog.vue';
-import { DrawingMergeDialogResult } from './DrawingMergeDialog';
+import DrawingMergeDialog, { DrawingMergeDialogResult } from './DrawingMergeDialog.vue';
 import ComponentClassSelectionSidebar from './ComponentClassSelectionSidebar.vue';
 import BackendConnectionDialog from './BackendConnectionDialog.vue';
 import AboutDialog from './AboutDialog.vue';
@@ -480,29 +479,26 @@ appCommandExecutor.on("load-library", async(libData: string, options?: LoadLibra
 
 appCommandExecutor.on("create-new-drawing", async() => {
     createDrawingPage();
-    initDrawingPage(pages.length - 1);
+    activePageIndex = pages.length - 1;
+    initDrawingPage(activePageIndex);
+    vuePageStack.setActivePageIndex(activePageIndex);
     updateWindowTitle();
 });//create-new-drawing
 
 appCommandExecutor.on("load-drawing", async (drawingData: string, options?: LoadDrawingOptions) =>
 {
     try {
-        let dialogResult: DrawingMergeDialogResult|undefined;
-        if (!options?.completionSignal && !kresmer.isEmpty) {
-            dialogResult = (await vueDrawingMergeDialog.show(kresmer)) ?? undefined;
-            if (!dialogResult) {
-                return;
-            }//if
-        }//if
-
-        if (dialogResult?.saveChanges) {
-            await window.electronAPI.saveDrawing(kresmer.saveDrawing());
-        }//if
-
-        if (! await kresmer.loadDrawing(drawingData, dialogResult?.drawingMergeOption ?? undefined)) {
+        createDrawingPage();
+        activePageIndex = pages.length - 1;
+        initDrawingPage(activePageIndex);
+        const kresmer = pages[activePageIndex]!.renderer!.kresmer;
+        if (! await kresmer.loadDrawing(drawingData)) {
             alert("There were errors during drawing load (see the log)");
-        } else if (options?.drawingFileName && (!dialogResult || dialogResult.drawingMergeOption === "erase-previous-content")) {
-            window.electronAPI.setDefaultDrawingFileName(options.drawingFileName);
+        } else {
+            if (options?.drawingFileName)
+                window.electronAPI.setDefaultDrawingFileName(options.drawingFileName);
+            vuePageStack.setActivePageIndex(activePageIndex);
+            updateWindowTitle();
         }//if
     } catch (exc) {
         if (exc instanceof KresmerParsingException) {
@@ -513,7 +509,6 @@ appCommandExecutor.on("load-drawing", async (drawingData: string, options?: Load
         }//if
     }//catch
 
-    updateWindowTitle();
 });//loadDrawing
 
 appCommandExecutor.on("merge-drawing", async (drawingData: string, options?: MergeDrawingOptions) =>
@@ -533,8 +528,6 @@ appCommandExecutor.on("merge-drawing", async (drawingData: string, options?: Mer
 
         if (! await kresmer.loadDrawing(drawingData, dialogResult?.drawingMergeOption ?? undefined)) {
             alert("There were errors during drawing load (see the log)");
-        } else if (options?.drawingFileName && (!dialogResult || dialogResult.drawingMergeOption === "erase-previous-content")) {
-            window.electronAPI.setDefaultDrawingFileName(options.drawingFileName);
         }//if
     } catch (exc) {
         if (exc instanceof KresmerParsingException) {

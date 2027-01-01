@@ -10,11 +10,15 @@
     import { onMounted, reactive, ref } from 'vue';
     import {Modal} from 'bootstrap';
     import Kresmer, { type DrawingMergeOptions } from 'kresmer';
-    import {DrawingMergeDialogResult} from './DrawingMergeDialog';
     import i18next from 'i18next';
 
     export default {
         name: "DrawingMergeDialog",
+    }
+
+    export type DrawingMergeDialogResult = {
+        drawingMergeOption: DrawingMergeOptions|null,
+        saveChanges: boolean
     }
 </script>
 

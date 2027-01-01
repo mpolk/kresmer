@@ -24,6 +24,12 @@
     const pageRefs = useTemplateRef<HTMLDivElement[]>("pages")!;
     const activePageIndex = ref(0);
 
+    function setActivePageIndex(index: number) {
+        if (index >= 0 && index < pageRefs.value!.length) {
+            activePageIndex.value = index;
+        }//if
+    }//setActivePageIndex
+
     function getPageHtmlElement(index: number): HTMLDivElement 
     {
         return pageRefs.value![index];
@@ -57,7 +63,7 @@
         (e: 'close', pageIndex: number): void;
     }>();
 
-    defineExpose({getActivePageHtmlElement, getPageHtmlElement, getTabPaneHeight});
+    defineExpose({getActivePageHtmlElement, getPageHtmlElement, getTabPaneHeight, setActivePageIndex});
 </script>
 
 <template>
