@@ -21,11 +21,18 @@ export interface LoadDrawingOptions {
     completionSignal?: number,
 }//LoadDrawingOptions
 
+export interface MergeDrawingOptions {
+    drawingFileName?: string, 
+    mergeOptions?: DrawingMergeOptions,
+    completionSignal?: number,
+}//MergeDrawingOptions
+
 export interface AppCommandFormats extends ContextMenuCommands {
     "edit-app-settings": (appSettings: AppSettings) => void,
     "load-library": (libData: string, options?: LoadLibraryOptions) => void,
     "create-new-drawing": () => void,
     "load-drawing": (drawingData: string, options?: LoadDrawingOptions) => void,
+    "merge-drawing": (drawingData: string, options?: MergeDrawingOptions) => void,
     "save-drawing": () => void,
     "export-drawing-to-SVG": () => void,
     "connect-to-server": (url: string, password: string, forceUI: boolean) => void,

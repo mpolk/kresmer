@@ -8,7 +8,7 @@
 import { BrowserWindow, Menu, MenuItem, MenuItemConstructorOptions } from "electron";
 import { Position } from "kresmer";
 import { sendAppCommand, localSettings, showAboutDialog, createNewDrawing, reloadContent, recentDrawings, quitApp, toggleDevTools, toggleFullScreen } from "./main";
-import { openDrawing, loadLibrary, saveDrawingAs, exportDrawingToSVG, saveDrawing, openDrawingFromPath } from "./file-ops";
+import { openDrawing, mergeDrawing, loadLibrary, saveDrawingAs, exportDrawingToSVG, saveDrawing, openDrawingFromPath } from "./file-ops";
 import { requestConnectToServer, requestDisconnectFromServer } from "./misc-ops";
 import {t} from "i18next";
 
@@ -94,6 +94,7 @@ export default class Menus {
                 { label: t("menu.file.new-drawing", "New drawing"), click: () => createNewDrawing()},
                 { label: t("menu.file.open-drawing", "Open drawing..."), accelerator: "Control+O", click: () => openDrawing() },
                 { label: t("menu.file.open-recent", "Open recent"), id: "open-recent", submenu: []},
+                { label: t("menu.file.merge-drawing", "Merge drawing..."), click: () => mergeDrawing() },
                 { label: t("menu.file.load-library", "Load library..."), accelerator: "Control+L", click: () => loadLibrary() },
                 { type: 'separator' },
                 { label: t("menu.file.save-drawing", "Save drawing"), accelerator: "Control+S", click: () => saveDrawing() },

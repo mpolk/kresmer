@@ -70,6 +70,30 @@ export function openDrawingFromPath(path: string)
 }//openDrawingFromPath
 
 
+export function mergeDrawing()
+{
+    const options: Record<string, unknown> = {
+        title: "Merge drawing file",
+        filters: [
+            {name: "Kresmer drawing files (*.kre)", extensions: ["kre"]},
+            {name: "All files (*.*)", extensions: ["*"]},
+        ]
+    };
+    const filePaths = dialog.showOpenDialogSync(mainWindow, options);
+
+    if (filePaths) {
+        mergeDrawingFromPath(filePaths[0]);
+    }//if
+}//mergeDrawing
+
+
+export function mergeDrawingFromPath(path: string)
+{
+    const dwgData = fs.readFileSync(path, "utf-8");
+    sendAppCommand("merge-drawing", dwgData, {drawingFileName: path});
+}//mergeDrawingFromPath
+
+
 export function saveDrawing(dwgData?: string): boolean
 {
     if (!defaultDrawingFileName) {

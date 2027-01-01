@@ -25,7 +25,7 @@ import Kresmer, {
     kresmerPlugin,
     DrawingArea, AreaVertex,
  } from 'kresmer';
-import { AppCommandExecutor, LoadDrawingOptions, LoadLibraryOptions } from './AppCommands';
+import { AppCommandExecutor, LoadDrawingOptions, LoadLibraryOptions, MergeDrawingOptions } from './AppCommands';
 import MessageBox from './message-box.vue';
 import DrawingMergeDialog from './DrawingMergeDialog.vue';
 import { DrawingMergeDialogResult } from './DrawingMergeDialog';
@@ -515,6 +515,38 @@ appCommandExecutor.on("load-drawing", async (drawingData: string, options?: Load
 
     updateWindowTitle();
 });//loadDrawing
+
+appCommandExecutor.on("merge-drawing", async (drawingData: string, options?: MergeDrawingOptions) =>
+{
+    try {
+        let dialogResult: DrawingMergeDialogResult|undefined;
+        if (!options?.completionSignal && !kresmer.isEmpty) {
+            dialogResult = (await vueDrawingMergeDialog.show(kresmer)) ?? undefined;
+            if (!dialogResult) {
+                return;
+            }//if
+        }//if
+
+        if (dialogResult?.saveChanges) {
+            await window.electronAPI.saveDrawing(kresmer.saveDrawing());
+        }//if
+
+        if (! await kresmer.loadDrawing(drawingData, dialogResult?.drawingMergeOption ?? undefined)) {
+            alert("There were errors during drawing load (see the log)");
+        } else if (options?.drawingFileName && (!dialogResult || dialogResult.drawingMergeOption === "erase-previous-content")) {
+            window.electronAPI.setDefaultDrawingFileName(options.drawingFileName);
+        }//if
+    } catch (exc) {
+        if (exc instanceof KresmerParsingException) {
+            alert(exc.message);
+            console.error(`${exc.message}\nSource: ${exc.source}`);
+        } else {
+            throw exc;
+        }//if
+    }//catch
+
+    updateWindowTitle();
+});//mergeDrawing
 
 
 appCommandExecutor.on("save-drawing", () =>
