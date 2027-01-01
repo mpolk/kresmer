@@ -10,12 +10,36 @@
 <script lang="ts">
     import { onMounted, ref, computed } from 'vue';
     import {Modal} from 'bootstrap';
-    import { MessageBoxButtons, MessageBoxOptions, MessageBoxSeverity, MessageBoxResult } from './message-box.d';
-import i18next from 'i18next';
+    import i18next from 'i18next';
 
     export default {
         name: 'message-box',
     }
+
+    export enum MessageBoxSeverity {
+        INFO,
+        WARNING,
+        CRITICAL,
+    }//MessageBoxSeverity
+
+    export enum MessageBoxButtons {
+        YES_NO,
+        OK_CANCEL,
+        YES_NO_CANCEL,
+    }//MessageBoxButtons
+
+    export enum MessageBoxResult {
+        YES, NO,
+        OK, CANCEL,
+    }//MessageBoxResult
+
+    export type MessageBoxOptions = {
+        title?: string,
+        defaultIsNo?: boolean,
+        buttons?: MessageBoxButtons,
+        severity?: MessageBoxSeverity,
+        rawHtml?: boolean,
+    }//MessageBoxOptions    
 </script>
 
 <script setup lang="ts">

@@ -8,6 +8,12 @@
 
 <script lang="ts">
 
+    export type TransformBoxZone = "tr-box" | 
+        "nw-handle" | "n-handle" | "ne-handle" | 
+        "w-handle"  |              "e-handle"  |
+        "sw-handle" | "s-handle" | "se-handle" |
+        "rot-handle";
+
     const rotationArrowSvg = `\
 <svg xmlns="http://www.w3.org/2000/svg" 
     width="24px" height="24px" viewBox="0 0 24 24" fill="#000000">
@@ -22,7 +28,6 @@
     import { computed, PropType, ref } from 'vue';
     import { TransformMode } from '../NetworkComponent/NetworkComponentController';
     import { Position, Transform } from './Transform';
-    import { TransformBoxZone } from "../Transform/TransformBox";
     import { svgDataURI } from '../Utils';
 
     const props = defineProps({

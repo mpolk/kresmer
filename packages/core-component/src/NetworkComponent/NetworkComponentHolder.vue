@@ -10,7 +10,7 @@
 <script lang="ts">
     import { ref, PropType, onMounted, computed, provide, inject, watch, nextTick } from 'vue';
     import TransformBox from '../Transform/TransformBox.vue';
-    import { TransformBoxZone } from '../Transform/TransformBox';
+    import { TransformBoxZone } from '../Transform/TransformBox.vue';
     import NetworkComponentController from "./NetworkComponentController";
     import NetworkComponent from "./NetworkComponent";
     import DrawingElement from "../DrawingElement/DrawingElement";

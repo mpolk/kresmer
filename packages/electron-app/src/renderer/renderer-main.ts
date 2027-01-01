@@ -33,7 +33,7 @@ import BackendConnectionDialog from './BackendConnectionDialog.vue';
 import AboutDialog from './AboutDialog.vue';
 import { AppSettings } from '../main/main';
 // import kresmerCSS from 'kresmer/style?inline';
-import { MessageBoxButtons, MessageBoxResult } from './message-box.d';
+import { MessageBoxButtons, MessageBoxResult } from './message-box.vue';
 import { URLType } from './URLType';
 import LinkClassSelectionSidebar from './LinkClassSelectionSidebar.vue';
 import AreaClassSelectionSidebar from './AreaClassSelectionSidebar.vue';

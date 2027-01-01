@@ -11,7 +11,7 @@
 import Kresmer from "../Kresmer";
 import NetworkComponent from "./NetworkComponent";
 import { Position, Transform, ITransform } from "../Transform/Transform";
-import { TransformBoxZone } from "../Transform/TransformBox";
+import { TransformBoxZone } from "../Transform/TransformBox.vue";
 import { EditorOperation } from "../UndoStack";
 import MouseEventCapture from "../MouseEventCapture";
 import LinkVertex from "../NetworkLink/LinkVertex";
